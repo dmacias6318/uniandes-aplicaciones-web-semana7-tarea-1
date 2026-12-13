@@ -1,0 +1,204 @@
+/* ===== Listado de facturas ===== */
+
+.listado {
+    max-width: 1100px;
+    margin: 30px auto 10px;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+}
+
+.listado h2 {
+    margin-bottom: 15px;
+    color: #1e293b;
+}
+
+.tabla th {
+    background: #1e293b;
+    color: white;
+}
+
+.tabla td {
+    text-align: center;
+}
+
+.tabla tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.tabla tr.activa {
+    background: #dbeafe;
+}
+
+.mensaje {
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+    color: #64748b;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+/* ===== Barra de descarga ===== */
+
+.barra {
+    max-width: 900px;
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.barra button {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 18px;
+    cursor: pointer;
+    background: #dc2626;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-pdf {
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background: #dc2626;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-ver {
+    border: none;
+    border-radius: 5px;
+    padding: 8px 14px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-cerrar {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 18px;
+    cursor: pointer;
+    background: #64748b;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-pdf:hover,
+.btn-ver:hover,
+.btn-cerrar:hover {
+    opacity: 0.9;
+}
+
+.barra button:hover {
+    opacity: 0.9;
+}
+
+.factura {
+    max-width: 900px;
+    margin: 20px auto 50px;
+    padding: 30px;
+    background: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+    border: 1px solid #ccc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.encabezado td {
+    width: 50%;
+    vertical-align: top;
+    padding: 20px;
+}
+
+.encabezado p {
+    margin: 7px 0;
+}
+
+h1 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+h2 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+h3 {
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.datos-cliente th {
+    background: #f1f5f9;
+    text-align: left;
+}
+
+.detalle th {
+    background: #1e293b;
+    color: white;
+}
+
+.detalle td {
+    text-align: center;
+}
+
+.detalle td.izq {
+    text-align: left;
+}
+
+.detalle tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.totales {
+    width: 45%;
+    margin-left: auto;
+    margin-top: 20px;
+}
+
+.totales th {
+    text-align: left;
+    font-weight: normal;
+}
+
+.totales td {
+    text-align: right;
+}
+
+.total {
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+}
+
+.total th, .total td {
+    font-weight: bold;
+}
+
+.pie {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 30px;
+}

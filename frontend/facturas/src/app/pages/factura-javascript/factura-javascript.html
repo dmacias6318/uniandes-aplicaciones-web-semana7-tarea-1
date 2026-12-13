@@ -1,0 +1,166 @@
+<div class="listado">
+    <h2>Listado de facturas</h2>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Numero de factura</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Subtotal</th>
+                <th>IVA</th>
+                <th>Total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let factura of facturas"
+                [class.activa]="factura.id_factura === idSeleccionada">
+                <td>{{ factura.id_factura }}</td>
+                <td>{{ factura.numero_factura }}</td>
+                <td>{{ factura.fecha_emision }}</td>
+                <td>{{ factura.cliente }}</td>
+                <td>{{ factura.subtotal | currency:'USD' }}</td>
+                <td>{{ factura.iva | currency:'USD' }}</td>
+                <td>{{ factura.total | currency:'USD' }}</td>
+                <td>
+                    <button class="btn-ver"
+                            (click)="verFactura(factura.id_factura)">
+                        Ver
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="mensaje" *ngIf="cargando">
+    Cargando factura...
+</div>
+
+<div class="mensaje" *ngIf="!vista && !cargando">
+    Seleccione una factura del listado con el botón "Ver" para dibujarla y descargarla.
+</div>
+
+<div class="barra" *ngIf="vista">
+    <button type="button"
+            class="btn-pdf"
+            (click)="descargarPDF()">
+        Descargar PDF (JavaScript)
+    </button>
+
+    <button type="button"
+            class="btn-cerrar"
+            (click)="cerrar()">
+        Cerrar
+    </button>
+</div>
+
+<div class="factura" *ngIf="vista">
+
+    <table class="encabezado">
+        <tr>
+            <td>
+                <h1>{{ vista.nombreComercial }}</h1>
+                <strong>{{ vista.razonSocial }}</strong>
+                <p>Dirección: {{ vista.direccion }}</p>
+                <p *ngIf="vista.ciudad">{{ vista.ciudad }}</p>
+                <p>Teléfono: {{ vista.telefono }}</p>
+                <p>Obligado a llevar contabilidad: {{ vista.obligadoContabilidad }}</p>
+            </td>
+
+            <td>
+                <h2>FACTURA</h2>
+                <p><strong>RUC:</strong> {{ vista.ruc }}</p>
+                <p><strong>Nro:</strong> {{ vista.numero }}</p>
+                <p><strong>Emisión:</strong> {{ vista.emision }}</p>
+                <p><strong>Ambiente:</strong> {{ vista.ambiente }}</p>
+                <p><strong>Tipo de emisión:</strong> {{ vista.tipoEmision }}</p>
+            </td>
+        </tr>
+    </table>
+
+    <h3>Datos del cliente</h3>
+
+    <table class="datos-cliente">
+        <tr>
+            <th>Cliente:</th>
+            <td>{{ vista.cliente }}</td>
+            <th>Identificación:</th>
+            <td>{{ vista.identificacion }}</td>
+        </tr>
+        <tr>
+            <th>Dirección:</th>
+            <td>{{ vista.direccionCliente }}</td>
+            <th>Teléfono:</th>
+            <td>{{ vista.telefonoCliente }}</td>
+        </tr>
+        <tr>
+            <th>Correo:</th>
+            <td colspan="3">{{ vista.correoCliente }}</td>
+        </tr>
+    </table>
+
+    <h3>Detalle de factura</h3>
+
+    <table class="detalle">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Descuento</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let d of vista.detalles">
+                <td>{{ d.codigo }}</td>
+                <td class="izq">{{ d.descripcion }}</td>
+                <td>{{ d.cantidad }}</td>
+                <td>{{ dinero(d.precioUnitario) }}</td>
+                <td>{{ dinero(d.descuento) }}</td>
+                <td>{{ dinero(d.subtotal) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="totales">
+        <tr *ngFor="let t of vista.totales">
+            <th>{{ t.etiqueta }}</th>
+            <td>{{ dinero(t.valor) }}</td>
+        </tr>
+        <tr class="total">
+            <th>VALOR TOTAL</th>
+            <td>{{ dinero(vista.total) }}</td>
+        </tr>
+    </table>
+
+    <h3>Forma de pago</h3>
+
+    <table class="detalle">
+        <thead>
+            <tr>
+                <th>Forma de pago</th>
+                <th>Valor</th>
+                <th>Plazo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ vista.formaPago }}</td>
+                <td>{{ dinero(vista.valorPago) }}</td>
+                <td>{{ vista.plazoPago }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="pie">
+        Gracias por su compra.
+        Documento generado con JavaScript (jsPDF).
+    </p>
+
+</div>
